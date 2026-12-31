@@ -256,4 +256,86 @@ select max(marks) from student;
 -- min() <hint: find minimum or lowest>
 select min(salary) from employee;
 select product_name,min(price) from products;
+
 >>>>>>> 9c9ac07b9219e496e73621d55081d808f62444f0
+
+-- multiple column ordering use ',' between 
+
+select emp_name from employee order by salary asc;
+select Student_name from student order by Student_name asc;
+select book_name from books order by pub_year desc;
+select patient_name from patients order by age asc;
+select prod_name from products order by price desc;
+select movie_name from movie order by release_date asc;
+select customer_name from customer order by balance desc;
+select restuarant_name from restuarant order by rating desc;
+select student_name from student order by marks desc;
+select room_no from rooms order by room_no asc;
+select faculty_name from faculty order by experience desc;
+select prod_name from products order by quantity asc;
+select player_name from players order by runs desc;
+select flight_name from flight order by departure_time asc;
+select phone_name from phones order by brand asc, price asc; 
+
+
+-- where clause <hint: identiify condition>
+
+select * from student where dept_name='CSE';
+select emp_name from employee where salary>40000;
+select patient_name from patients where age>60;
+select book_name from books where author='R.K.Narayan';
+select product_name from product where price<10000;
+select student_name from students where marks>80;
+select customer_name from account where account_type='savings';
+select room_no from rooms where room_type='deluxe';
+select restaurant_name from restaurant where rating>4.5;
+select movie_name from movie where language_name='telugu';
+select faculty_name from faculty where qualification='Ph.D';
+select player_name from players where role_name='bowler';
+select phone_name from phone where manufacture='samsung';
+select flight_name from flight where destination='delhi';
+select prod_name from products where quantity <20;
+select mem_name from memberships where plan='gold';
+select train_no from trains where departure_name='hyderabad';
+select emp_name from employees where dept_name='HR';
+select book_name from books where pub_year=2023;
+select doct_name from doctors where specialisation='cardiology';
+
+-- distinct <hint: unique and without null rows>
+
+select distinct dept_name from college;
+select distinct dept_name from employee;
+select distinct blood_group from patients;
+select distinct authors from books;
+select distinct city from customers;
+select distinct subjects from teacher;
+select distinct languages from movie;
+select distinct brand from products;
+select distinct room_type from hotel;
+select distinct cuisines from restaurant;
+select distinct account_type from accounts;
+select distinct course_name from course;
+select distinct destination from travels;
+select distinct category from products;
+select distinct locations from office;
+
+-- select statement <hint: display columns>
+select * from student;
+select emp_id,emp_name,salary from employee;
+select patient_name,patient_age from patient;
+select book_name,author_name from books;
+select cust_name,city from customer;
+select movie_name,languages,ticket_price from movie;
+select teacher_name,subjects from teacher;
+select account_name,customer_name,balance from account;
+select res_name,rating from restaurant;
+select course_id,course_name from course;
+select dept_name,dept_location from department;
+select flight_no,source,destination from flight;
+select room_no,room_type from hotel;
+select brand_name,model_name,price from smartphone;
+select mem_name,plan from membership;
+select fac_name,qualification from faculty;
+select player_name,playing_role from players;
+select train_name,departure_time from trains;
+select event_name,venue,dates from event_handle;
