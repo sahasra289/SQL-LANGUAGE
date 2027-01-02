@@ -339,3 +339,114 @@ select fac_name,qualification from faculty;
 select player_name,playing_role from players;
 select train_name,departure_time from trains;
 select event_name,venue,dates from event_handle;
+
+-- AND <hint: and , tow or more conditions>
+
+select emp_name from employee where dept_name='IT' and salary>50000;
+select stud_name from students where dept_name='CSE' and marks>80;
+select patient_name from patient where age>60 and blood_group='O+';
+
+-- OR / IN when value lies in set of values <if any keyword matches with colname the use`colname`>
+
+select book_name from books where author in ('R.K.Narayan', 'Chetan Bhagat');
+select cust_name from customers where account_type in ('saving', 'current');
+select movie_name from movie where `language` in ('telugu','hindi');
+select room_no from hotel where room_type in ('standard','deluxe','suite');
+select rest_name from hotel where city in ('hyderabad','bengaluru','chennai');
+select emp_name from employee where dept_name in ('HR','finance','marketing');
+
+-- between and operator when values lies in between of two values
+
+select phone_name from phones where price between 15000 and 30000;
+select stud_name from students where marks between 70 and 90;
+select emp_name from employee where salary between 40000 and 70000;
+
+-- like to get string patterns <use where when u use like>
+
+select stud_name from student where stud_name like 'A%';
+select emp_name from employee where emp_name like '% Kumar';
+select book_name from books where book_name like '%SQL%';
+
+-- is NULL check where the column is null(not existed in tab)
+
+select emp_name from employee where manager_id is null;
+select patient_name from patients where phone_no is null;
+
+-- set operation <hint: combines two tables using union,union all, insert,except>
+select p.emp_name from permanent_emp p union select c.emp_name from contract_emp c;
+select c.stud_name from cse_dept c union select e.stud_name from ece_dept e;
+select i.pat_name from in_pat i union all select o.pat_name from out_pat o;
+select s.acc_id from saving_acc s intersect select c.acc_id from currect_acc c;
+select s.stud_name from sport_stud s intersect select n.stud_name from nss_stud n;
+select c.stud_name from cse_stud c except select p.stud_name from placement_stud p;
+select s.stud_name from student s except select a.stud_name from assignment_name a;
+select d.doc_name from doctors d except select du.doc_name from duty_doc du where `day`=CURDATE();
+SELECT l.cus_name from loan l intersect select c.cus_name from credit c;
+select c.emp_name from curr_emp c except select r.emp_name from register r;
+
+-- cannot write multiple constraints together, check(--), default(--), use date datatype for dates
+1. primary key
+2. primary key
+3. not null
+4. unique
+5. primary key
+6. check (salary>=15000);
+7. branch_name varchar(10) check branch_name in ('CSE','ECE','EEE','MECH')
+8. gender_name varchar(10) check gender_name in ('male','female','others')
+9. price int check (price>0)
+10. foreign key
+11. foreign key
+12. primary key
+13. auto increment;
+14. default ('pending');
+15. joining_date date default (curdate());
+16. primary key 
+17. primary key
+18. unique 
+19. primary key
+20. primary key
+
+
+-- view <hint: select required col into a table> drop: syntax drop view table_name replace exsisting view:syntax create or replace view table_name as select... rename-to 
+create view HR_staff as select emp_id,emp_name,dept_name from employee;
+create view faculty_view as select stud_id,stud_name,dept_name from student;
+create view receiption_staff as select pat_id,pat_name,doct_ass from patient;
+create view library_stud as select book_id,title,author from books;
+create view customer_care as select cust_id,cust_name,acc_type from customer;
+create view reception_desk as select room_no,room_type,`status` from hotel;
+create view supermarket as select prod_name,cat,price from products;
+create view university as select facult_id,faculty_name,dept_name from faculty;
+create view booking as select movie_name,lan,ticket_price from movie;
+create view store_view as select brand_name,model_name,price from smartphone;
+create view reservation as select train_no,train_name,dept_time from train;
+drop view employee_view; 
+create or replace view student_details_view as select stud_id,stud_name from student; 
+rename table student_view to student_details;
+
+-- indexes used for increase search performance '''<one cmd sorts entire column>'''
+-- drop: syntax drop index indx_name tab_name
+-- instead of searching for evry value that match with key takes long time instead assigning pointers in sorted way easy search
+-- mysql maintains a balanced tree behind scene for easy navigation <for any balanced tree elements first need to be in sorted> -> only possible indexes
+create index cust_idn on customer(cust_id);
+create index s_idn on student(s_id);
+create index p_idn on patient(p_id);
+create index book_tiles on book(book_title);
+create index acc_non on account(acc_no);
+create index prod_non on product(prod_no);
+create index model_names on phone(model_name);
+create index res_namex on restaurant(res_name);
+create index movie_namex on movie(movie_name);
+create index ticket_non on booking(ticket_no);
+drop index ticket_non on booking;
+
+-- sequence works for oracle not mysql-auto_increment  
+-- mysql: emp_seq int primary key auto increment;
+create sequence emp_seq start with 1 increment by 1;
+create sequence book_seq start with 1 increment by 1;
+insert into room values(room_id.nextval,room_name);
+drop sequence emp_seq;
+
+-- synonyms <diff name for table> <hint: use view>
+create view EMP as select * from employee; -- mysql supports
+create view STD as select * from student;
+drop view EMP; 
